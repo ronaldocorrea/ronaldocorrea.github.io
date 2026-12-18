@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio: explore my projects on a pixel-art map, or read the classic view.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#classic">Skip to classic view</a>
+
+  <header id="topbar" class="topbar">
+    <span id="brand" class="brand"></span>
+    <nav>
+      <button id="open-map" type="button">Map (M)</button>
+      <a id="view-toggle" href="#classic">Classic view</a>
+    </nav>
+  </header>
+
+  <main id="game-view">
+    <aside id="world-nav" class="world-nav" aria-label="World maps">
+      <h2 class="nav-title">WORLD</h2>
+      <canvas id="minimap" class="minimap" role="img" aria-label="Mini map of the world. Click an area to go there."></canvas>
+      <ul id="area-list" class="area-list"></ul>
+    </aside>
+
+    <div class="game-col">
+    <div id="screen-wrap" class="screen-wrap">
+      <canvas id="game" tabindex="0"
+        aria-label="Pixel-art map of my portfolio. Walk with the arrow keys and press Enter at a building. For a text list, use the Map menu or the Classic view."></canvas>
+      <div id="banner" class="banner" aria-live="polite"></div>
+
+      <div id="start" class="overlay start">
+        <p id="start-name" class="start-name"></p>
+        <p id="start-title" class="start-title"></p>
+        <button id="start-btn" type="button" class="blink" autofocus>PRESS START</button>
+        <a href="#classic" class="small-link">Skip to classic view</a>
+      </div>
+
+      <div id="dialog" class="overlay dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden></div>
+      <div id="travel" class="overlay travel" role="dialog" aria-modal="true" aria-labelledby="travel-title" hidden></div>
+    </div>
+
+    <div id="touch" class="touch" aria-hidden="true">
+      <div class="dpad">
+        <button data-dir="up" class="up" tabindex="-1">▲</button>
+        <button data-dir="left" class="left" tabindex="-1">◀</button>
+        <button data-dir="right" class="right" tabindex="-1">▶</button>
+        <button data-dir="down" class="down" tabindex="-1">▼</button>
+      </div>
+      <div class="ab">
+        <button id="btn-map" tabindex="-1">MAP</button>
+        <button id="btn-a" tabindex="-1">A</button>
+      </div>
+    </div>
+
+    <p id="help" class="help">Arrows/WASD: walk · Enter/Space: look · M: world map · Esc: close</p>
+    </div>
+  </main>
+
+  <section id="classic" class="classic" hidden></section>
+
+  <noscript>
+    <p class="noscript">This page needs JavaScript for the map. The final version will have a full HTML classic view that works without it.</p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
